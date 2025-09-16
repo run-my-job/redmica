@@ -1,12 +1,11 @@
 name: Tests
 
-on:
-  push:
+on: push
 
 jobs:
   tests:
     name: test ${{matrix.db}} ruby-${{ matrix.ruby }}
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     strategy:
       matrix:
@@ -69,7 +68,7 @@ jobs:
 
   system-tests:
     name: system test
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Checkout code
@@ -89,7 +88,8 @@ jobs:
       - name: Run system tests
         run: bin/rails test:system
         env:
-          GOOGLE_CHROME_OPTS_ARGS: headless,disable-gpu,no-sandbox,disable-dev-shm-usage
+          GOOGLE_CHROME_OPTS_ARGS: 
+            headless,disable-gpu,no-sandbox,disable-dev-shm-usage
         # System tests might still be a bit unstable, so for now, even if a system test fails,
         # output the results and consider the overall test as successful.
         continue-on-error: true

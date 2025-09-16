@@ -1,11 +1,10 @@
 name: Lint
 
-on:
-  push:
+on: push
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Checkout code
@@ -21,7 +20,7 @@ jobs:
         run: bundle exec rubocop --parallel
 
   stylelint:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Checkout code
@@ -39,7 +38,7 @@ jobs:
         run: npx stylelint "app/assets/stylesheets/**/*.css"
 
   bundle-audit:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Checkout code
